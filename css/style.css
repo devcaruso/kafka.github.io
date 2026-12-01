@@ -236,6 +236,7 @@ body.menu-aberto .header {
   flex-direction: column;
   align-items: flex-end;
   gap: 14px;
+  border-bottom: 1px solid #d2d0cb;
 }
 
 .menu__fechar {
@@ -254,6 +255,7 @@ body.menu-aberto .header {
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #777;
+  
 }
 
 .menu__nav {
@@ -273,6 +275,7 @@ body.menu-aberto .header {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  
   
 }
 
