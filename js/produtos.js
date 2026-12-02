@@ -14,7 +14,7 @@ const PRODUTOS = [
       "Confeccionada em 100% algodão e com modelagem oversized, nossa camiseta possui gola alta reforçada, ombros caídos e mangas largas.\n" +
       "O modelo veste tamanho M e tem 1,75 m de altura.\n" +
       "100% algodão\nFabricado no Brasil",
-    tamanhos: ["XS", "S", "M", "L", "XL", "XXL"],
+    tamanhos: ["P", "M", "G", "GG"],
     cores: [{ nome: "Preto", hex: "#1c1b20" }],
     fotos: ["img/camiseta-frente.png", "img/camiseta-costas.png"]   // troque pelas suas fotos
   },
@@ -27,7 +27,7 @@ const PRODUTOS = [
       "Corte boxy, mais curto e quadrado, em malha pesada de 240 g/m².\n" +
       "O modelo veste tamanho M e tem 1,78 m de altura.\n" +
       "100% algodão\nFabricado no Brasil",
-    tamanhos: ["S", "M", "L", "XL"],
+    tamanhos: ["P", "M", "G", "GG"],
     cores: [{ nome: "Preto", hex: "#1c1b20" }],
     fotos: ["img/camiseta-costas.png", "img/camiseta-frente.png"]
   },
@@ -40,7 +40,7 @@ const PRODUTOS = [
       "Moletom canguru em felpa pesada, com capuz duplo, bolso frontal e punhos caneladados.\n" +
       "O modelo veste tamanho L e tem 1,80 m de altura.\n" +
       "80% algodão, 20% poliéster\nFabricado no Brasil",
-    tamanhos: ["M", "L", "XL", "XXL"],
+    tamanhos: ["P", "M", "G", "GG"],
     cores: [{ nome: "Preto", hex: "#1c1b20" }, { nome: "Cinza", hex: "#8a8a8a" }],
     fotos: ["img/camisa-masculino-umbro-classic-azul.webp"]
   },
@@ -53,7 +53,7 @@ const PRODUTOS = [
       "Confeccionada em 100% nylon e com modelagem regular, possui fechamento em zíper, barras caneladas e dois bolsos com zíper na parte frontal.\n" +
       "Reversível, para um visual liso.\n" +
       "100% nylon\nFabricado na China",
-    tamanhos: ["XS", "S", "M", "L", "XL", "XXL"],
+    tamanhos: ["P", "M", "G", "GG"],
     cores: [{ nome: "Marrom", hex: "#5a3a2e" }],
     fotos: ["img/camiseta-costas.png", "img/camiseta-frente.png"]
   }

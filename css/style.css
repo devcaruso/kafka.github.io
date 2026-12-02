@@ -259,7 +259,7 @@ body.menu-aberto .header {
 }
 
 .menu__nav {
-  margin-top: auto;
+  margin-top: 20px;
                      /* empurra a lista para a metade de baixo */
 }
 
@@ -281,7 +281,7 @@ body.menu-aberto .header {
 
 .menu__colab {
   width: 100%;
-  margin-top: 24px;
+  margin-top: auto;
   padding: 16px 0;
   border-top: 1px solid #d2d0cb;
   border-bottom: 1px solid #d2d0cb;
