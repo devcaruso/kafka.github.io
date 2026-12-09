@@ -1,63 +1,27 @@
 /* =====================================================
-   BANCO DE PRODUTOS
-   Para cadastrar um produto novo, copie um bloco { ... }
-   e troque os dados. O "id" precisa ser único e sem espaços:
-   é ele que vai na URL  →  produto.html?id=ID_DO_PRODUTO
+   PRODUTOS
+   Agora vêm do banco de dados, pela API (veja js/config.js).
+   Para cadastrar, editar ou excluir produtos use o admin.html.
+
+   Nas páginas, espere os produtos chegarem antes de usar:
+       produtosPronto.then(() => { ... usa PRODUTOS ... });
    ===================================================== */
-const PRODUTOS = [
-  {
-    id: "camiseta-oversized-preta",
-    nome: "Camiseta oversized preta",
-    preco: 189.90,
-    precoAntigo: null,                       // null = sem preço antigo
-    descricao:
-      "Confeccionada em 100% algodão e com modelagem oversized, nossa camiseta possui gola alta reforçada, ombros caídos e mangas largas.\n" +
-      "O modelo veste tamanho M e tem 1,75 m de altura.\n" +
-      "100% algodão\nFabricado no Brasil",
-    tamanhos: ["P", "M", "G", "GG"],
-    cores: [{ nome: "Preto", hex: "#1c1b20" }],
-    fotos: ["img/camiseta-frente.png", "img/camiseta-costas.png"]   // troque pelas suas fotos
-  },
-  {
-    id: "camiseta-boxy-preta",
-    nome: "Camiseta boxy preta",
-    preco: 159.90,
-    precoAntigo: 219.90,
-    descricao:
-      "Corte boxy, mais curto e quadrado, em malha pesada de 240 g/m².\n" +
-      "O modelo veste tamanho M e tem 1,78 m de altura.\n" +
-      "100% algodão\nFabricado no Brasil",
-    tamanhos: ["P", "M", "G", "GG"],
-    cores: [{ nome: "Preto", hex: "#1c1b20" }],
-    fotos: ["img/camiseta-costas.png", "img/camiseta-frente.png"]
-  },
-  {
-    id: "moletom-canguru-preto",
-    nome: "Moletom canguru preto",
-    preco: 399.90,
-    precoAntigo: null,
-    descricao:
-      "Moletom canguru em felpa pesada, com capuz duplo, bolso frontal e punhos caneladados.\n" +
-      "O modelo veste tamanho L e tem 1,80 m de altura.\n" +
-      "80% algodão, 20% poliéster\nFabricado no Brasil",
-    tamanhos: ["P", "M", "G", "GG"],
-    cores: [{ nome: "Preto", hex: "#1c1b20" }, { nome: "Cinza", hex: "#8a8a8a" }],
-    fotos: ["img/camisa-masculino-umbro-classic-azul.webp"]
-  },
-  {
-    id: "jaqueta-puffer-marrom",
-    nome: "Jaqueta puffer reversível marrom",
-    preco: 1299.00,
-    precoAntigo: 1599.00,
-    descricao:
-      "Confeccionada em 100% nylon e com modelagem regular, possui fechamento em zíper, barras caneladas e dois bolsos com zíper na parte frontal.\n" +
-      "Reversível, para um visual liso.\n" +
-      "100% nylon\nFabricado na China",
-    tamanhos: ["P", "M", "G", "GG"],
-    cores: [{ nome: "Marrom", hex: "#5a3a2e" }],
-    fotos: ["img/camiseta-costas.png", "img/camiseta-frente.png"]
-  }
-];
+let PRODUTOS = [];
+
+// fotos enviadas pelo painel ficam na API; as da pasta img/ ficam no próprio site
+const urlFoto = (f) => (typeof f === 'string' && f.startsWith('/uploads/') ? API_URL + f : f);
+
+async function carregarProdutos() {
+  const resposta = await fetch(`${API_URL}/api/produtos`);
+  if (!resposta.ok) throw new Error('A API respondeu ' + resposta.status);
+
+  const lista = await resposta.json();
+  PRODUTOS = lista.map((p) => ({ ...p, fotos: p.fotos.map(urlFoto) }));
+  return PRODUTOS;
+}
+
+const produtosPronto = carregarProdutos();
+produtosPronto.catch((e) => console.error('Não foi possível carregar os produtos:', e.message));
 
 /* Textos das abas "Envio" e "Devoluções e trocas" (valem para todos os produtos) */
 const INFO_LOJA = {

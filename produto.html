@@ -123,12 +123,13 @@
   </aside>
 
   <!-- 1) dados  2) carrinho (cria a gaveta)  3) menu lateral  4) esta página -->
+  <script src="js/config.js"></script>
   <script src="js/produtos.js"></script>
   <script src="js/carrinho.js"></script>
   <script src="js/index.js"></script>
 
   <script>
-    (() => {
+    produtosPronto.then(() => {
       const $ = (seletor) => document.querySelector(seletor);
 
       // transforma "linha 1\nlinha 2" em <p>linha 1</p><p>linha 2</p>
@@ -278,7 +279,12 @@
         }).join('');
         $('#relacionados').hidden = false;
       }
-    })();
+    }).catch((e) => {
+      console.error(e);
+      const aviso = document.getElementById('nao-encontrado');
+      aviso.querySelector('p').textContent = 'Não foi possível carregar o produto';
+      aviso.hidden = false;
+    });
   </script>
 </body>
 </html>

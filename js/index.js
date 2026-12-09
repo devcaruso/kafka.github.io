@@ -77,7 +77,18 @@ function renderizarGrade() {
     : '<p class="grade-vazia">Nenhum produto cadastrado</p>';
 }
 
-renderizarGrade();
+// espera os produtos chegarem da API e desenha a grade
+(() => {
+  const alvo = document.getElementById('grade-produtos');
+  if (!alvo) return;
+
+  alvo.innerHTML = '<p class="grade-vazia">Carregando produtos...</p>';
+  produtosPronto
+    .then(renderizarGrade)
+    .catch(() => {
+      alvo.innerHTML = '<p class="grade-vazia">Não foi possível carregar os produtos. Tente novamente em instantes.</p>';
+    });
+})();
 
 /* ================================================
    Painel "Adicionar ao carrinho" (escolher o tamanho)
